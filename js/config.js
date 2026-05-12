@@ -42,7 +42,7 @@ const Messages = Object.freeze({
    que palavras com tamanho errado quebrem o tabuleiro. */
 const Dictionaries = Object.freeze({
     pt: [
-        "TESTE", "CLASSE", "DADOS", "PILHA", "SUITE",
+        "TESTE", "FORCA", "DADOS", "PILHA", "SUITE",
         "LIVRO", "CARRO", "CASAS", "PORTA", "BANCO",
         "PRAIA", "VERDE", "AZUIS", "GRANA", "FRUTA"
     ],

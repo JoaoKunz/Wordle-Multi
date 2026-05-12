@@ -119,7 +119,8 @@ body {
 
 /* ---------- Tabuleiro ---------- */
 .board {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--tile-gap);
     margin-bottom: 16px;
 }

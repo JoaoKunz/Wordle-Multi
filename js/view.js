@@ -63,7 +63,6 @@ class GameView {
             }
             this.board.appendChild(row);
         }
-        this.board.style.gridTemplateRows = `repeat(${this.config.MAX_ATTEMPTS}, 1fr)`;
     }
 
     /** Mostra uma letra digitada em um tile (sem cor ainda). */

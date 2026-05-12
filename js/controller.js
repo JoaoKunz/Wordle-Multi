@@ -44,11 +44,9 @@ class GameController {
     _handleRestart() {
         const currentLanguage = this.model.getLanguage();
         this.model.startNewGame(currentLanguage);
-        this.view.updateScore(this.model.getScore());
-        this.view.updateRound(this.model.getRound());
         this.view.hideRestartButton();
         this.view.clearMessage();
-        this._beginNewRound();
+        this._beginNewRound(); // já chama updateScore e updateRound internamente
     }
 
     _handleKeyPress(event) {
