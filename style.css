@@ -1,0 +1,209 @@
+/* ============================================================
+   Wordle Multi — folha de estilos
+   Cores e estrutura inspiradas no Wordle original (tema escuro).
+   ============================================================ */
+
+:root {
+    --color-correct: #538d4e;   /* letra certa, posição certa */
+    --color-present: #b59f3b;   /* letra existe, posição errada */
+    --color-absent:  #3a3a3c;   /* letra inexistente */
+    --color-bg:      #121213;
+    --color-surface: #272729;
+    --color-border:  #3a3a3c;
+    --color-text:    #ffffff;
+    --color-muted:   #818384;
+
+    --tile-size: 58px;
+    --tile-gap: 5px;
+    --radius: 6px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 16px;
+}
+
+/* ---------- Telas ---------- */
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 480px;
+}
+
+.screen[hidden] {
+    display: none;
+}
+
+.screen--start {
+    margin-top: 60px;
+    text-align: center;
+}
+
+.title {
+    font-size: 2.4rem;
+    letter-spacing: 0.2em;
+    margin: 0 0 12px;
+}
+
+.subtitle {
+    color: var(--color-muted);
+    margin-bottom: 32px;
+}
+
+/* ---------- Botões de idioma ---------- */
+.language-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn-language {
+    background: var(--color-correct);
+    color: var(--color-text);
+    border: none;
+    padding: 14px 28px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: var(--radius);
+    transition: background 0.15s ease;
+}
+
+.btn-language:hover,
+.btn-language:focus-visible {
+    background: #3d6a39;
+    outline: none;
+}
+
+/* ---------- Painel de estatísticas ---------- */
+.stats {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 24px;
+    background: var(--color-surface);
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat__label {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+    letter-spacing: 0.1em;
+}
+
+.stat__value {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* ---------- Tabuleiro ---------- */
+.board {
+    display: grid;
+    gap: var(--tile-gap);
+    margin-bottom: 16px;
+}
+
+.board__row {
+    display: grid;
+    gap: var(--tile-gap);
+}
+
+.tile {
+    width: var(--tile-size);
+    height: var(--tile-size);
+    border: 2px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+.tile--filled {
+    border-color: #565758;
+    transform: scale(1.02);
+}
+
+.tile--correct {
+    background-color: var(--color-correct);
+    border-color: var(--color-correct);
+}
+
+.tile--present {
+    background-color: var(--color-present);
+    border-color: var(--color-present);
+}
+
+.tile--absent {
+    background-color: var(--color-absent);
+    border-color: var(--color-absent);
+}
+
+/* ---------- Mensagens ---------- */
+.instructions {
+    max-width: 350px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    margin-bottom: 16px;
+}
+
+.game-message {
+    min-height: 1.5rem;
+    margin: 8px 0;
+    font-weight: bold;
+    color: var(--color-correct);
+}
+
+.game-message--error {
+    color: #d04444;
+}
+
+/* ---------- Botão de reinício ---------- */
+.btn-restart {
+    margin-top: 12px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-restart:hover {
+    background: var(--color-border);
+}
+
+/* ---------- Responsividade ---------- */
+@media (max-width: 420px) {
+    :root {
+        --tile-size: 48px;
+    }
+    .title {
+        font-size: 2rem;
+    }
+}
