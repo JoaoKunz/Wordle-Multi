@@ -2,31 +2,50 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Wordle Eng - Multilingual Legacy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordle Multi — Refatorado (MVC)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="tela-inicio">
-        <h1>WORDLE ENG</h1>
-        <p>Escolha o idioma / Choose your language:</p>
-        <button class="btn-idioma" onclick="comecar('pt')">Português</button>
-        <button class="btn-idioma" onclick="comecar('en')">English</button>
-    </div>
-    <div id="tela-jogo">
-        <div class="instrucoes" id="msg-instr"></div>
-        <div class="stats-container">
-            <div>SCORE: <span id="score-val">0</span></div>
-            <div>RODADA/ROUND: <span id="round-val">1</span></div>
+
+    <!-- Tela inicial: seleção de idioma -->
+    <section id="screen-start" class="screen screen--start">
+        <h1 class="title">WORDLE MULTI</h1>
+        <p class="subtitle">Escolha o idioma / Choose your language</p>
+        <div class="language-buttons">
+            <button class="btn-language" data-language="pt">Português</button>
+            <button class="btn-language" data-language="en">English</button>
         </div>
-        <div class="grid" id="board"></div>
-    </div>
-    <script>
-        // (lógica original ainda inline — será extraída nos próximos commits)
-        let dic = {
-            'pt': ["TESTE", "CLASSE", "DADOS", "LOGIC", "PILHA", "SUITE"],
-            'en': ["CLEAN", "SMELL", "PRINT", "CODE", "FILES", "STACK"]
-        };
-        // ... (lógica original mantida temporariamente) ...
-    </script>
+    </section>
+
+    <!-- Tela do jogo -->
+    <section id="screen-game" class="screen screen--game" hidden>
+        <p id="instructions" class="instructions"></p>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat__label">SCORE</span>
+                <span id="stat-score" class="stat__value">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat__label" id="stat-round-label">RODADA</span>
+                <span id="stat-round" class="stat__value">1</span>
+            </div>
+        </div>
+
+        <div id="board" class="board" role="grid" aria-label="Tabuleiro do Wordle"></div>
+
+        <p id="game-message" class="game-message" aria-live="polite"></p>
+
+        <button id="btn-restart" class="btn-restart" hidden>Jogar novamente / Play again</button>
+    </section>
+
+    <!-- Carregamento dos módulos MVC -->
+    <!-- A ordem importa: config → model → view → controller → bootstrap -->
+    <script src="js/config.js"></script>
+    <script src="js/model.js"></script>
+    <script src="js/view.js"></script>
+    <script src="js/controller.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
